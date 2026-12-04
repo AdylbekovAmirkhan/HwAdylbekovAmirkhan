@@ -1,5 +1,3 @@
-
-
 import 'package:flutter/material.dart';
 import 'package:hw6/models/todo_model.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -25,7 +23,7 @@ class TodoBloc extends Bloc<TodoEvent, TodoState> {
       try {
         emit(LoadingTodoState());
         final TodoModel todoModel = await repository.createTodo(
-          event.todoModel
+          event.todoModel,
         );
       } catch (e, s) {
         print(e);
@@ -38,7 +36,9 @@ class TodoBloc extends Bloc<TodoEvent, TodoState> {
         final curstate = state;
         if (curstate is LoadedTodoState) {
           await repository.deleteTodo(event.id);
-          final updlist = curstate.list.toList()..removeAt(event.id ?? 0); //list.where((todo) => todo.id != event.id)
+          final updlist = curstate.list.toList()
+            ..removeWhere((todo) => todo.id == event.id);
+
           emit(LoadedTodoState(list: updlist));
         }
       } catch (e) {

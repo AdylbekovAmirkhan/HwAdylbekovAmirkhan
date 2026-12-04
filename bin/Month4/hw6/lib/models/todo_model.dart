@@ -13,16 +13,16 @@ class TodoModel {
 
   factory TodoModel.fromJson(Map<String, dynamic> json) {
     return TodoModel(
-      id: json['id'],
-      todo: json['todo'],
-      completed: json['completed'],
-      userId: json['userId'],
+      id: json['id'] as int?,
+      todo: json['todo'] as String,
+      completed: json['completed'] as bool,
+      userId: json['userId'].toString(),
     );
   }
 
   Map<String, dynamic> toJson(){
     return {
-      "userId": userId,
+      "userId": int.tryParse(userId) ?? 1,
       "todo": todo,
       "completed": completed
     };
