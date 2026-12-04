@@ -14,4 +14,20 @@ class TodoRepository {
     });
     return list;
   }
+
+  Future<TodoModel> createTodo(TodoModel todoModel) async {
+    final Response response = await _dio.post(
+      'https://dummyjson.com/todos/add',
+      data: todoModel.toJson(),
+    );
+    return TodoModel.fromJson(response.data);
+  }
+
+  Future<void> deleteTodo(int? id) async {
+    try {
+      await _dio.delete('https://dummyjson.com/todos/${id}');
+    } catch (e) {
+      print(e);
+    }
+  }
 }

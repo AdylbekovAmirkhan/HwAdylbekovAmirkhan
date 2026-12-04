@@ -15,7 +15,7 @@ class WeatherModel {
     return WeatherModel(
       latitude: json['latitude'],
       longitude: json['longitude'],
-      temperatureUnit: json['current_weather_units']['temperature'], // на скрине обрезано или temperatureUnit
+      temperatureUnit: json['current_weather_units']['temperature'],
       currentWeather: CurrentWeather.fromJson(json['current_weather']),
     );
   }

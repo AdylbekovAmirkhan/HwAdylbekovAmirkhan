@@ -11,3 +11,9 @@ final class LoadedTodoState extends TodoState{
 
   LoadedTodoState({required this.list}); 
 }
+
+final class SuccessCreatedTodoState extends TodoState{
+  final TodoModel todoModel;
+
+  SuccessCreatedTodoState(this.todoModel);
+}

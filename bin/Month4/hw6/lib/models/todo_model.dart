@@ -1,11 +1,11 @@
 class TodoModel {
-  final int id;
+  final int? id;
   final String todo;
   final bool completed;
-  final int userId;
+  final String userId;
 
   TodoModel({
-    required this.id,
+    this.id,
     required this.todo,
     required this.completed,
     required this.userId,
@@ -18,5 +18,13 @@ class TodoModel {
       completed: json['completed'],
       userId: json['userId'],
     );
+  }
+
+  Map<String, dynamic> toJson(){
+    return {
+      "userId": userId,
+      "todo": todo,
+      "completed": completed
+    };
   }
 }
