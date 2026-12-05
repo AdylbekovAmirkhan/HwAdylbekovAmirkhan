@@ -23,8 +23,9 @@ class TodoBloc extends Bloc<TodoEvent, TodoState> {
       try {
         emit(LoadingTodoState());
         final TodoModel todoModel = await repository.createTodo(
-          event.todoModel,
+          event.todoModel
         );
+        emit(SuccessCreatedTodoState(todoModel));
       } catch (e, s) {
         print(e);
         print(s);
