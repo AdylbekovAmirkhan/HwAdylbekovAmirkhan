@@ -48,7 +48,7 @@ class NewsImageWidget extends StatelessWidget {
                   ),
                 );
               },
-            ),
+            ) 
     );
   }
 }
