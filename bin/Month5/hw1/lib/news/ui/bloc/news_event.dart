@@ -7,4 +7,11 @@ sealed class NewsEvent extends Equatable {
   List<Object?> get props => [];
 }
 
-final class GetNewsEvent extends NewsEvent {}
+final class GetNewsEvent extends NewsEvent {
+  const GetNewsEvent({this.query = 'tesla'});
+
+  final String query;
+
+  @override
+  List<Object?> get props => [query];
+}

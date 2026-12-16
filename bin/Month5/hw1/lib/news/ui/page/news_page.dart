@@ -1,29 +1,48 @@
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hw1/core/di/injection.dart';
 import 'package:hw1/news/domain/entity/news_article_entity.dart';
 import 'package:hw1/news/ui/bloc/news_bloc.dart';
 import 'package:hw1/news/ui/bloc/news_event.dart';
 import 'package:hw1/news/ui/bloc/news_state.dart';
 import 'package:hw1/news/ui/page/news_detail_page.dart';
 import 'package:hw1/news/ui/widgets/news_card_widget.dart';
+import 'package:hw1/news/ui/widgets/news_search.dart';
 
 class NewsPage extends StatefulWidget {
-  const NewsPage({
-    super.key,
-    required this.newsBloc,
-  });
-
-  final NewsBloc newsBloc;
+  const NewsPage({super.key});
 
   @override
   State<NewsPage> createState() => _NewsPageState();
 }
 
 class _NewsPageState extends State<NewsPage> {
+  final TextEditingController _searchController = TextEditingController();
+  late final NewsBloc _newsBloc;
+
+  @override
+  void initState() {
+    super.initState();
+    _newsBloc = getIt<NewsBloc>()..add(const GetNewsEvent());
+  }
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    _newsBloc.close();
+    super.dispose();
+  }
+
+  void _onSearch() {
+    FocusScope.of(context).unfocus();
+    _newsBloc.add(GetNewsEvent(query: _searchController.text));
+  }
+
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => widget.newsBloc..add(GetNewsEvent()),
+    return BlocProvider.value(
+      value: _newsBloc,
       child: Scaffold(
         backgroundColor: Colors.white,
         body: SafeArea(
@@ -31,7 +50,7 @@ class _NewsPageState extends State<NewsPage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Padding(
-                padding: EdgeInsets.fromLTRB(20, 20, 20, 12),
+                padding: EdgeInsets.fromLTRB(20, 20, 20, 8),
                 child: Text(
                   'News',
                   style: TextStyle(
@@ -40,6 +59,10 @@ class _NewsPageState extends State<NewsPage> {
                     color: Color(0xFF1A1A1A),
                   ),
                 ),
+              ),
+              NewsSearchBarWidget(
+                controller: _searchController,
+                onSearch: _onSearch,
               ),
               Expanded(
                 child: BlocBuilder<NewsBloc, NewsState>(
