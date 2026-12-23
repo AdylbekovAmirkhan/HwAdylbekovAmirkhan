@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hw1/core/di/injection.dart';
-import 'package:hw1/news/ui/page/news_page.dart';
+import 'package:hw1/news/main_screen.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -15,7 +15,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return const MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: NewsPage(),
+      home: MainScreen(),
     );
   }
 }
