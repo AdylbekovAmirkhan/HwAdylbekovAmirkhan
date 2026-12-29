@@ -2,7 +2,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hw1/core/di/injection.dart';
-import 'package:hw1/news/domain/entity/news_article_entity.dart';
 import 'package:hw1/news/ui/bloc/news_bloc.dart';
 import 'package:hw1/news/ui/bloc/news_event.dart';
 import 'package:hw1/news/ui/bloc/news_state.dart';
@@ -14,24 +13,34 @@ class NewsPage extends StatefulWidget {
   const NewsPage({super.key});
 
   @override
-  State<NewsPage> createState() => _NewsPageState();
+  State<NewsPage> createState() => _EveryThingPageState();
 }
 
-class _NewsPageState extends State<NewsPage> {
+class _EveryThingPageState extends State<NewsPage> {
   final TextEditingController _searchController = TextEditingController();
+  final ScrollController _scrollController = ScrollController();
   late final NewsBloc _newsBloc;
 
   @override
   void initState() {
     super.initState();
     _newsBloc = getIt<NewsBloc>()..add(const GetNewsEvent());
+    _scrollController.addListener(_onScroll);
   }
 
   @override
   void dispose() {
     _searchController.dispose();
+    _scrollController.dispose();
     _newsBloc.close();
     super.dispose();
+  }
+
+  void _onScroll() {
+    if (_scrollController.position.pixels >=
+        _scrollController.position.maxScrollExtent - 200) {
+      _newsBloc.add(LoadMoreNewsEvent());
+    }
   }
 
   void _onSearch() {
@@ -52,7 +61,7 @@ class _NewsPageState extends State<NewsPage> {
               const Padding(
                 padding: EdgeInsets.fromLTRB(20, 20, 20, 8),
                 child: Text(
-                  'News',
+                  'Everything',
                   style: TextStyle(
                     fontSize: 28,
                     fontWeight: FontWeight.w800,
@@ -89,9 +98,7 @@ class _NewsPageState extends State<NewsPage> {
                     }
 
                     if (state is NewsSuccess) {
-                      final List<NewsArticleEntity> articles = state.articles;
-
-                      if (articles.isEmpty) {
+                      if (state.articles.isEmpty) {
                         return const Center(
                           child: Text(
                             'Нет данных',
@@ -103,31 +110,45 @@ class _NewsPageState extends State<NewsPage> {
                         );
                       }
 
-                      return GridView.builder(
-                        padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
-                        gridDelegate:
-                            const SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 2,
-                          crossAxisSpacing: 16,
-                          mainAxisSpacing: 24,
-                          childAspectRatio: 0.56,
-                        ),
-                        itemCount: articles.length,
-                        itemBuilder: (context, index) {
-                          final article = articles[index];
-                          return NewsCardWidget(
-                            article: article,
-                            onTap: () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) =>
-                                      NewsDetailPage(article: article),
-                                ),
-                              );
-                            },
-                          );
-                        },
+                      return Column(
+                        children: [
+                          Expanded(
+                            child: GridView.builder(
+                              controller: _scrollController,
+                              padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
+                              gridDelegate:
+                                  const SliverGridDelegateWithFixedCrossAxisCount(
+                                crossAxisCount: 2,
+                                crossAxisSpacing: 16,
+                                mainAxisSpacing: 24,
+                                childAspectRatio: 0.56,
+                              ),
+                              itemCount: state.articles.length,
+                              itemBuilder: (context, index) {
+                                final article = state.articles[index];
+                                return NewsCardWidget(
+                                  article: article,
+                                  onTap: () {
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (context) =>
+                                            NewsDetailPage(article: article),
+                                      ),
+                                    );
+                                  },
+                                );
+                              },
+                            ),
+                          ),
+                          if (state.isLoadingMore)
+                            const Padding(
+                              padding: EdgeInsets.symmetric(vertical: 12),
+                              child: CircularProgressIndicator(
+                                color: Color(0xFF1A1A1A),
+                              ),
+                            ),
+                        ],
                       );
                     }
 

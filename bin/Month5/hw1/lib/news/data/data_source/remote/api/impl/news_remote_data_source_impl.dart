@@ -1,9 +1,7 @@
-
-
 import 'package:dio/dio.dart';
-import 'package:injectable/injectable.dart';
 import 'package:hw1/news/data/data_source/remote/api/news_remote_data_source.dart';
 import 'package:hw1/news/data/model/news_article_model.dart';
+import 'package:injectable/injectable.dart';
 
 final class _Api {
   static const String news = '/v2/everything';
@@ -19,6 +17,8 @@ class NewsRemoteDataSourceImpl implements NewsRemoteDataSource {
   @override
   Future<List<NewsArticleModel>> getNewsArticles({
     String query = 'tesla',
+    int page = 1,
+    int pageSize = 10,
   }) async {
     final String searchQuery = query.trim().isEmpty ? 'tesla' : query.trim();
 
@@ -26,6 +26,8 @@ class NewsRemoteDataSourceImpl implements NewsRemoteDataSource {
       _Api.news,
       queryParameters: {
         'q': searchQuery,
+        'page': page,
+        'pageSize': pageSize,
         'apiKey': _Api.apiKey,
       },
     );

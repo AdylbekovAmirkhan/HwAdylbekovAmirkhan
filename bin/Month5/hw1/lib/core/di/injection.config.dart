@@ -11,9 +11,11 @@
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 
 import 'package:dio/dio.dart' as _i361;
+import 'package:flutter_secure_storage/flutter_secure_storage.dart' as _i558;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:hw1/core/di/register_module.dart' as _i467;
 import 'package:hw1/core/di/services/local_storage_service.dart' as _i121;
+import 'package:hw1/core/di/services/secure_storage_service.dart' as _i435;
 import 'package:hw1/news/data/data_source/remote/api/impl/news_remote_data_source_impl.dart'
     as _i125;
 import 'package:hw1/news/data/data_source/remote/api/news_remote_data_source.dart'
@@ -39,11 +41,18 @@ extension GetItInjectableX on _i174.GetIt {
       preResolve: true,
     );
     gh.lazySingleton<_i361.Dio>(() => registerModule.dio);
+    gh.lazySingleton<_i558.FlutterSecureStorage>(
+      () => registerModule.secureStorage,
+    );
     gh.lazySingleton<_i121.LocalStorageService>(
       () => _i121.LocalStorageService(prefs: gh<_i460.SharedPreferences>()),
     );
     gh.lazySingleton<_i220.NewsRemoteDataSource>(
       () => _i125.NewsRemoteDataSourceImpl(dio: gh<_i361.Dio>()),
+    );
+    gh.lazySingleton<_i435.SecureStorageService>(
+      () =>
+          _i435.SecureStorageService(storage: gh<_i558.FlutterSecureStorage>()),
     );
     gh.lazySingleton<_i951.NewsRepo>(
       () => _i672.NewsRepoImpl(dataSource: gh<_i220.NewsRemoteDataSource>()),

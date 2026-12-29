@@ -13,12 +13,30 @@ final class NewsInitial extends NewsState {}
 final class NewsLoading extends NewsState {}
 
 final class NewsSuccess extends NewsState {
-  const NewsSuccess(this.articles);
+  const NewsSuccess({
+    required this.articles,
+    this.isLoadingMore = false,
+    this.hasReachedMax = false,
+  });
 
   final List<NewsArticleEntity> articles;
+  final bool isLoadingMore;
+  final bool hasReachedMax;
+
+  NewsSuccess copyWith({
+    List<NewsArticleEntity>? articles,
+    bool? isLoadingMore,
+    bool? hasReachedMax,
+  }) {
+    return NewsSuccess(
+      articles: articles ?? this.articles,
+      isLoadingMore: isLoadingMore ?? this.isLoadingMore,
+      hasReachedMax: hasReachedMax ?? this.hasReachedMax,
+    );
+  }
 
   @override
-  List<Object?> get props => [articles];
+  List<Object?> get props => [articles, isLoadingMore, hasReachedMax];
 }
 
 final class NewsFailure extends NewsState {

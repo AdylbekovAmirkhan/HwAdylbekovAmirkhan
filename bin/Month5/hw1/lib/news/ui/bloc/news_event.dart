@@ -15,3 +15,5 @@ final class GetNewsEvent extends NewsEvent {
   @override
   List<Object?> get props => [query];
 }
+
+final class LoadMoreNewsEvent extends NewsEvent {}
