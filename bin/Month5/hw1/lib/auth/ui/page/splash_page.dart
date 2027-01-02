@@ -3,6 +3,7 @@ import 'package:hw1/auth/ui/page/auth_page.dart';
 import 'package:hw1/auth/ui/page/onboarding_page.dart';
 import 'package:hw1/core/di/injection.dart';
 import 'package:hw1/core/di/services/local_storage_service.dart';
+import 'package:hw1/core/di/services/secure_storage_service.dart';
 import 'package:hw1/news/main_screen.dart';
 
 class SplashPage extends StatefulWidget {
@@ -19,27 +20,29 @@ class _SplashPageState extends State<SplashPage> {
     _checkNavigation();
   }
 
-  void _checkNavigation() {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      final storage = getIt<LocalStorageService>();
+  Future<void> _checkNavigation() async {
+    final localStorage = getIt<LocalStorageService>();
+    final secureStorage = getIt<SecureStorageService>();
+    final String? token = await secureStorage.getToken();
 
-      if (!storage.isOnboardingCompleted) {
-        Navigator.pushReplacement(
-          context,
-          MaterialPageRoute(builder: (_) => const OnboardingPage()),
-        );
-      } else if (storage.isAuthorized) {
-        Navigator.pushReplacement(
-          context,
-          MaterialPageRoute(builder: (_) => const MainScreen()),
-        );
-      } else {
-        Navigator.pushReplacement(
-          context,
-          MaterialPageRoute(builder: (_) => const AuthPage()),
-        );
-      }
-    });
+    if (!mounted) return;
+
+    if (!localStorage.isOnboardingCompleted) {
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (_) => const OnboardingPage()),
+      );
+    } else if (token != null && token.isNotEmpty) {
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (_) => const MainScreen()),
+      );
+    } else {
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (_) => const AuthPage()),
+      );
+    }
   }
 
   @override

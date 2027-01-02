@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "895552550354",
+    "project_id": "hw1news",
+    "storage_bucket": "hw1news.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:895552550354:android:56f08c6b714c11ec70c40b",
+        "android_client_info": {
+          "package_name": "com.example.hw1"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAH223LxrWplidu0k9H6DjcarGfgonwCjc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
